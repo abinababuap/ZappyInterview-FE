@@ -1,0 +1,52 @@
+<p>Total Candidates: {{ candidates.length }}</p>
+<div class="container mt-4">
+
+    <h2>Candidate List</h2>
+    
+    <table class="table table-bordered table-striped">
+
+        <thead>
+
+            <tr>
+
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Experience</th>
+                <th>Skills</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr *ngFor="let candidate of candidates">
+                <td>{{candidate.name}}</td>
+                <td>{{candidate.email}}</td>
+                <td>{{candidate.phone_number}}</td>
+                <td>{{candidate.experience_years}}</td>
+
+                <td>
+
+                    <span
+                    *ngFor="let skill of candidate.skills"
+                    class="badge bg-primary me-1">
+
+                        {{skill}}
+
+                    </span>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- <p>Total: {{ candidates.length }}</p>
+
+<pre>{{ candidates | json }}</pre> -->
